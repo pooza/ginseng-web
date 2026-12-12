@@ -40,12 +40,16 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'rss'
   spec.add_dependency 'sassc'
   spec.add_dependency 'slim'
-  # ⚠⚠ **`ginseng-core` の床は 7.1.0 (#141)。** `Ginseng::Web::PublicHost` は core の
-  # `Ginseng::PublicHost`（2.1.0〜）の別名になった。⚠ 床を 2.1.0 ではなく 7.1.0 にしたのは、
-  # validator が名前を引けないときに `GatewayError`（`rejection: :unresolvable_host`）を上げる
-  # 振る舞いが 7.1.0 からで（pooza/ginseng-core#695）、CI が測っているのもこちらだから。
+  # ⚠⚠ **`ginseng-core` の床は 7.2.0 (#141)。** `Ginseng::Web::PublicHost` は core の
+  # `Ginseng::PublicHost`（2.1.0〜）の別名になった。床を 2.1.0 にしない理由は 2 つ。
+  #   - validator が名前を引けないときに `GatewayError`（`rejection: :unresolvable_host`）を
+  #     上げる振る舞いは 7.1.0 から（pooza/ginseng-core#695）。5.0.0 はこの振る舞いを約束する
+  #   - 🔴 core 7.2.0 が `addressable >=2.10.0`（2.9.1 で直った GHSA 7 件・pooza/ginseng-core#774）と
+  #     `httparty >=0.25.1`（別オリジンへ Cookie を送らない・CVE-2025-68696）へ床を上げた。
+  #     `fetch_image` は core の `HTTP` を通るので、7.1.x を許すとこの 2 つが届かない
   # ⚠ `addressable` と `resolv` の床（CVE-2026-35611 / CVE-2026-80212 ほか）は、写しを消して
-  # この gem が直接使わなくなったので外した。どちらも core 7.1.0 が同じ床を持っている。
+  # この gem が直接使わなくなったので外した。どちらも core 7.2.0 が同じ以上の床を持っている。
+  # ⚠ CI は core の HEAD を測っている（`Gemfile` は ref なし）。床ちょうどの版は測っていない。
   # ⚠ それより前の床は 1.23.1（pooza/ginseng-style#120）で、理由は次のとおり（いまも成り立つ）。
   # フィードの描画は利用側の `http_class` を通り（#135 / #136）、`Ginseng::HTTP` はログのマスクを
   # 利用側の `config_class` から読む。core が既定の名前と設定を**合成**するようになったのは 1.23.1（pooza/ginseng-core#586）で、
@@ -54,5 +58,5 @@ Gem::Specification.new do |spec|
   # ⚠ **外してよい条件は無い。** 上げるのは、core の新しい口に乗ったとき。
   # 🔴 `ginseng-core` は rubygems.org に無い。**利用側の `Gemfile` に git の参照が要る**
   # （無ければ解決できずに止まる。いまの利用側は全員書いている）。
-  spec.add_dependency 'ginseng-core', '>=7.1.0'
+  spec.add_dependency 'ginseng-core', '>=7.2.0'
 end
