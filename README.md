@@ -44,7 +44,7 @@ Ruby 3.4 以上が必要です。
 | `SlimRenderer` / `HTMLRenderer` / `CSSRenderer` / `ScriptRenderer` / `JSONRenderer` / `XMLRenderer` / `RawRenderer` | 出力形式ごとのレンダラー |
 | `Ginseng::Web::FeedRenderer` | フィードの基底。`RSS20FeedRenderer` と `AtomFeedRenderer` がある |
 | `Ginseng::Web::HTTP` | `Ginseng::HTTP` の拡張 |
-| `Ginseng::Web::PublicHost` | 公開アドレスだけを通す `host_validator`。⚠ 正本は `ginseng-core` の `Ginseng::PublicHost` |
+| `Ginseng::Web::PublicHost` | 公開アドレスだけを通す `host_validator`。`ginseng-core` の `Ginseng::PublicHost` の別名 |
 | `Ginseng::Web::Template` | テンプレートの描画 |
 
 詳しい振る舞いはソースのコメントにあります。
